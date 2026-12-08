@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ClinVar generated and source data
+*.gz
+*.tbi
+clinvar.vcf
+variant_summary.txt
+
+# Session configuration
+agent.md

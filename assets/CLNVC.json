@@ -1,0 +1,10 @@
+{
+	"Deletion": "Deletion",
+	"Duplication": "Duplication",
+	"Indel": "Indel",
+	"Insertion": "Insertion",
+	"Inversion": "Inversion",
+	"Microsatellite": "Microsatellite",
+	"single_nucleotide_variant": "SNV",
+	"Variation": "Variation"
+}

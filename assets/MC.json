@@ -1,0 +1,20 @@
+{
+	"splice_acceptor_variant": "Splice_Disrupting",
+	"splice_donor_variant": "Splice_Disrupting",
+	"frameshift_variant": "Loss_of_Function",
+	"stop_lost": "Loss_of_Function",
+	"initiator_codon_variant": "Loss_of_Function",
+	"nonsense": "Loss_of_Function",
+	"inframe_deletion": "Protein_Altering",
+	"inframe_insertion": "Protein_Altering",
+	"inframe_indel": "Protein_Altering",
+	"missense_variant": "Protein_Altering",
+	"synonymous_variant": "Synonymous",
+	"5_prime_UTR_variant": "UTR",
+	"3_prime_UTR_variant": "UTR",
+	"intron_variant": "Non_Coding",
+	"non-coding_transcript_variant": "Non_Coding",
+	"genic_upstream_transcript_variant": "Regulatory_Region",
+	"genic_downstream_transcript_variant": "Regulatory_Region",
+	"no_sequence_alteration": "No_Change"
+}
