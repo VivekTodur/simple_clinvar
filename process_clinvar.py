@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 from typing import Dict, Mapping
 
-RETAINED_INFO_FIELDS = ("CLNREVSTAT", "CLNSIG", "CLNVC", "MC")
+RETAINED_INFO_FIELDS = ("ALLELEID", "CLNREVSTAT", "CLNSIG", "CLNVC", "MC")
+MAPPED_INFO_FIELDS = ("CLNREVSTAT", "CLNSIG", "CLNVC", "MC")
 
 def load_number_submitters(path: Path) -> Dict[str, str]:
     submitters: Dict[str, str] = {}
@@ -88,10 +89,7 @@ def remap_value(field: str, value: str, mapping: Mapping[str, object]) -> str:
 def remap_mc_value(value: str, mapping: Mapping[str, object]) -> str:
     remapped = []
     for part in value.split("|"):
-        if ":" in part:
-            prefix, consequence = part.split(":", 1)
-            remapped.append(f"{prefix}:{remap_component('MC', consequence, mapping)}")
-        else:
+        if ":" not in part:
             remapped.append(remap_component("MC", part, mapping))
     return "|".join(remapped)
 
@@ -155,7 +153,10 @@ def process_vcf(
                     None,
                 )
                 if field is not None:
-                    destination.write(update_info_header(line, field))
+                    if field in MAPPED_INFO_FIELDS:
+                        destination.write(update_info_header(line, field))
+                    else:
+                        destination.write(line)
                 continue
 
             if line.startswith("#"):
