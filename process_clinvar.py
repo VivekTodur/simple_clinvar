@@ -6,7 +6,14 @@ import json
 from pathlib import Path
 from typing import Dict, Mapping
 
-RETAINED_INFO_FIELDS = ("ALLELEID", "CLNREVSTAT", "CLNSIG", "CLNVC", "MC")
+RETAINED_INFO_FIELDS = (
+    "VARIANTID",
+    "ALLELEID",
+    "CLNREVSTAT",
+    "CLNSIG",
+    "CLNVC",
+    "MC",
+)
 MAPPED_INFO_FIELDS = ("CLNREVSTAT", "CLNSIG", "CLNVC", "MC")
 
 def load_number_submitters(path: Path) -> Dict[str, str]:
@@ -160,6 +167,11 @@ def process_vcf(
                 continue
 
             if line.startswith("#"):
+                if line.startswith("#CHROM"):
+                    destination.write(
+                        '##INFO=<ID=VARIANTID,Number=1,Type=String,'
+                        'Description="ClinVar variant ID copied from the VCF ID column">\n'
+                    )
                 destination.write(line)
                 continue
 
@@ -175,6 +187,9 @@ def process_vcf(
 
             info = parse_info(columns[7])
             retained_info: Dict[str, str] = {}
+            if columns[2] != ".":
+                retained_info["VARIANTID"] = columns[2]
+
             for field in RETAINED_INFO_FIELDS:
                 if field not in info:
                     continue
