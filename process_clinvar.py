@@ -121,6 +121,12 @@ def serialize_info(fields: Dict[str, str]) -> str:
     ) or "."
 
 
+def prefix_chr(chromosome: str) -> str:
+    if chromosome.lower().startswith("chr"):
+        return chromosome
+    return f"chr{chromosome}"
+
+
 def update_info_header(header_line: str, field: str) -> str:
     newline = "\n" if header_line.endswith("\n") else ""
     header_line = header_line.rstrip("\n")
@@ -185,6 +191,7 @@ def process_vcf(
                     f"Malformed VCF record: expected at least 8 columns, got {len(columns)}"
                 )
 
+            columns[0] = prefix_chr(columns[0])
             info = parse_info(columns[7])
             retained_info: Dict[str, str] = {}
             if columns[2] != ".":

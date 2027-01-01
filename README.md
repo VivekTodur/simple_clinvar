@@ -11,6 +11,7 @@ only a consistent subset of INFO fields.
 
 - **VCF Information Extraction:** Retains `VARIANTID`, `ALLELEID`, `CLNREVSTAT`, `CLNSIG`, `CLNVC`, and `MC` while removing unrelated INFO fields.
 - **Clinical Significance Normalisation:** Maps diverse ClinVar clinical significance descriptions into broader categories such as Pathogenic, VUS, and Benign.
+- **Chromosome Prefixing:** Adds a `chr` prefix to CHROM values while preserving chromosomes that are already prefixed.
 - **Review Status Standardisation:** Converts ClinVar review status descriptions into a numerical 0–4 scale based on the ClinVar review status framework.
 - **Molecular Consequence Classification:** Maps molecular consequence names into broader categories such as Loss of Function, Splice Disrupting, Protein Altering, UTR, and Non-Coding. SO accession prefixes are omitted from `MC`.
 - **Variant Summary Loading:** Loads `VariationID` and `NumberSubmitters` from the filtered, headerless `variant_summary.txt` into an in-memory dictionary.
